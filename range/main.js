@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { loadArt, makeYard } from './yard.js'
-import { rifle } from './rifle.js'
+import { rifle, loadRifle } from './rifle.js'
 import { targets } from './targets.js'
 import { sound } from './sound.js'
 import {
@@ -57,6 +57,7 @@ function save() {
   }
 }
 function reflect() {
+  audio.volume()
   for (const b of el('presets').children) {
     b.classList.toggle('active', profile === b.textContent)
     b.classList.toggle('custom', profile === b.textContent && changed())
@@ -115,9 +116,9 @@ async function play() {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(67, 1, 0.045, 200)
   camera.rotation.order = 'YXZ'
-  const art = await loadArt()
+  const [art, model] = await Promise.all([loadArt(), loadRifle(), audio.load()])
   const yard = makeYard(scene, art),
-    gun = rifle(art),
+    gun = rifle(art, model),
     range = targets(scene, yard, art)
   const ray = new T.Raycaster(),
     v = new T.Vector3(),
@@ -224,7 +225,7 @@ async function play() {
       item.cool = 0.92
       s.hits++
       marker = 0.154
-      audio.hit()
+      audio.hit(hit.distance)
       el('toast').textContent =
         (item.walk ? 'RUNNER' : 'STEEL') +
         '   ' +
@@ -330,7 +331,7 @@ async function play() {
   el('close').onclick = closePanel
   el('help').onclick = () => openPanel(true)
   const reload = () => {
-    if (finish === null && startReload(s)) audio.reload(0)
+    if (finish === null) startReload(s)
   }
   function jump() {
     if (grounded) {
@@ -350,6 +351,7 @@ async function play() {
     }
     if (['Space', 'KeyC', 'KeyW', 'KeyS', 'KeyA', 'KeyD'].includes(e.code))
       e.preventDefault()
+    if (!e.repeat) audio.enable()
     keys.add(e.code)
     if (e.repeat) return
     if (e.code === 'KeyX') reset()
@@ -460,6 +462,7 @@ async function play() {
       'translate(' + stickX * 38 + 'px,' + stickY * 38 + 'px)'
   }
   pad.onpointerdown = (e) => {
+    audio.enable()
     pad.setPointerCapture(e.pointerId)
     stick(e)
   }
@@ -517,7 +520,8 @@ async function play() {
   }
   function update(dt) {
     if (finish !== null) {
-      s.flash = s.kick = s.roll = s.reload = s.up = s.side = 0
+      s.lastShot = -Infinity
+      s.kick = s.roll = s.reload = s.up = s.side = 0
       return
     }
     const fovScale = 1 + s.aim * (settings.zoom - 1),
@@ -630,7 +634,7 @@ async function play() {
     setText('mag', s.mag)
     setText(
       'weapon',
-      s.reload ? 'RELOADING' : s.gate ? 'SPRINT' : 'AR–04  /  AUTO',
+      s.reload ? 'RELOADING' : s.gate ? 'SPRINT' : 'K–04  /  AUTO',
     )
     const hide = s.reload > 0 || s.run > 0.6 || finish !== null
     el('reticle').style.opacity = hide ? 0 : 1 - s.aim
@@ -691,7 +695,8 @@ async function play() {
     message -= dt
     view()
     hud()
-    gun.update({ ...s, step: s.step * settings.bob })
+    gun.update({ ...s, motion: settings.kick, step: s.step * settings.bob })
+    range.shadows()
     renderer.clear()
     renderer.render(scene, camera)
     renderer.clearDepth()

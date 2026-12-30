@@ -18,4 +18,4 @@ Make aiming reversible halfway through a zoom. Add an overlay showing the projec
 
 ## References
 
-[Akatz Labs · Range 04](../sources.md#d6)
+[Akatz Labs · Range 04](../sources.md#d6) · [Burst reference](../sources.md#p15)

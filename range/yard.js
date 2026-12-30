@@ -362,5 +362,7 @@ export function makeYard(scene, art) {
     shadow(i % 2 ? 8.45 : -8.45, 1 - Math.floor(i / 2) * 15, 2.2, 25)
   batch(solid)
   batch(detailing)
-  return { blockers, colliders, solid, tower, shadow }
+  const sunlight = sun.target.position.clone().sub(sun.position)
+  sunlight.divideScalar(-sunlight.y)
+  return { blockers, colliders, solid, tower, shadow, sunlight }
 }

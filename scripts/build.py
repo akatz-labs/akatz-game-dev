@@ -42,7 +42,7 @@ def source_links():
             raise ValueError(f'Duplicate source {key}')
         sources[key] = (label, url, note)
     groups = []
-    for category, title in [('P', 'Posts and articles'), ('R', 'Repositories'), ('D', 'Documentation')]:
+    for category, title in [('P', 'Posts, articles and videos'), ('R', 'Repositories'), ('D', 'Documentation and assets')]:
         rows = []
         for key, (label, url, note) in sources.items():
             if key.startswith(category):

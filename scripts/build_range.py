@@ -15,7 +15,8 @@ def copy_assets(source: Path, target: Path):
     assets.mkdir()
     shutil.copyfile(source / 'assets/sky.webp', assets / 'sky.webp')
     credits = []
-    for asset in manifest['assets']:
+    for asset in manifest['assets'] + manifest['range']:
+        is_patch = asset['id'] in licenses
         for name, expected in asset['files'].items():
             if Path(name).name != name:
                 raise ValueError(f'Invalid asset name {name}')
@@ -23,6 +24,8 @@ def copy_assets(source: Path, target: Path):
             if hashlib.sha256(data).hexdigest() != expected:
                 raise ValueError(f'Unexpected contents for {name}')
             (assets / name).write_bytes(data)
+            if not is_patch:
+                continue
             credits.append({
                 'files': f'assets/{name}',
                 'license': licenses[asset['id']],

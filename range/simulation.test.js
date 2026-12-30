@@ -102,8 +102,37 @@ test('empty magazine reload crosses each cue once and gates fire', () => {
   assert.equal(startReload(s), false)
   advance(190, { fire: true })
   assert.equal(s.shots, 30)
-  assert.deepEqual(sounds, [0, 1])
+  assert.deepEqual(sounds, ['release', 'seat', 'bolt'])
   advance(6, { fire: true })
   assert.equal(s.mag, 29)
   assert.equal(s.shots, 31)
+})
+
+test('the final shot owns a timestamp even on the automatic reload tick', () => {
+  const { advance, s } = run()
+  s.mag = 1
+  advance(1, { fire: true })
+  assert.equal(s.lastShot, s.time)
+  assert.equal(s.mag, 0)
+  assert.ok(s.reload > 0)
+  advance(1)
+  assert.ok(s.lastShot < s.time)
+})
+
+test('manual reload cues follow normalized clip phase at both timing extremes', () => {
+  for (const reload of [600, 3200]) {
+    const { s, advance, sounds } = run()
+    advance(1, { fire: true })
+    assert.equal(startReload(s), true)
+    for (const [index, marker] of [0.35, 1.15, 1.29].entries()) {
+      const phase = marker / 1.65
+      while (sounds.length === index && s.reload > 0)
+        advance(1, {}, { ...classic, reload })
+      assert.equal(sounds.length, index + 1)
+      assert.ok(
+        s.reload >= phase && s.reload - phase <= (stepTime * 1000) / reload,
+      )
+    }
+    assert.deepEqual(sounds, ['release', 'seat', 'bolt'])
+  }
 })

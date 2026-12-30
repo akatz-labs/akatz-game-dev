@@ -56,7 +56,7 @@ function plate(scene, art, x, z, size) {
   }
   batch(root)
   root.scale.setScalar(size)
-  return { root, x, z, steel, stand }
+  return { root, x, z, steel, stand, outline }
 }
 function runner(scene) {
   const root = group(scene, 0, 0, -5.6),
@@ -160,7 +160,94 @@ function runner(scene) {
       fore.rotation.x = -1.36 + forward * 0.24
     }
   }
-  return { root, walk, steel: chest }
+  return { root, walk, steel: chest, limbs, head, pelvis, torso }
+}
+// Draw the moving silhouettes on the flat lane. The environment keeps its
+// cached depth map. One translucent layer prevents overlapping limbs from
+// double-darkening the ground, and stays out of the hit query.
+function movingShadows(scene, items, direction) {
+  const bot = items.find((item) => item.walk)
+  const shade = {
+    color: 0x171723,
+    opacity: 0.41,
+    transparent: true,
+    depthWrite: false,
+  }
+  const plateMat = new T.MeshBasicMaterial({ ...shade, side: T.DoubleSide })
+  plateMat.forceSinglePass = true
+  const projection = new T.Matrix4().set(
+    1,
+    direction.x,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.021,
+    0,
+    direction.z,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+  )
+  const plates = items
+    .filter((item) => item.outline)
+    .map((item) => {
+      const shape = new T.Shape(
+        item.outline.map(([x, y]) => new T.Vector2(x, y)),
+      )
+      const shadow = new T.Mesh(new T.ShapeGeometry(shape), plateMat)
+      shadow.matrixAutoUpdate = false
+      scene.add(shadow)
+      return { root: item.root, shadow }
+    })
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 192
+  const ctx = canvas.getContext('2d')
+  const texture = new T.CanvasTexture(canvas)
+  const mat = new T.MeshBasicMaterial({ ...shade, map: texture })
+  const ground = new T.Mesh(new T.PlaneGeometry(6, 6), mat)
+  ground.rotation.x = -Math.PI / 2
+  scene.add(ground)
+  const v = new T.Vector3()
+  function project(node, y = 0) {
+    v.set(0, y, 0).applyMatrix4(node.matrixWorld)
+    v.addScaledVector(direction, v.y).sub(ground.position)
+    ctx.lineTo(v.x, v.z)
+  }
+  function segment(a, b, width, end = 0) {
+    ctx.beginPath()
+    project(a)
+    project(b, end)
+    ctx.lineWidth = width
+    ctx.stroke()
+  }
+  ctx.scale(32, 32)
+  ctx.translate(3, 3)
+  ctx.strokeStyle = 'white'
+  ctx.lineCap = 'round'
+  return () => {
+    for (const { root, shadow } of plates) {
+      root.updateMatrix()
+      shadow.matrix.multiplyMatrices(projection, root.matrix)
+      shadow.matrixWorldNeedsUpdate = true
+    }
+    bot.root.updateMatrixWorld(true)
+    ground.position.copy(bot.root.position).add(direction)
+    ground.position.y = 0.021
+    ctx.clearRect(-3, -3, 6, 6)
+    segment(bot.head, bot.pelvis, 0.35)
+    for (const { arm, fore, thigh, shin, boot } of bot.limbs) {
+      segment(arm, fore, 0.15)
+      segment(fore, fore, 0.14, -0.34)
+      segment(thigh, shin, 0.19)
+      segment(shin, boot, 0.16)
+    }
+    texture.needsUpdate = true
+  }
 }
 export function targets(scene, yard, art) {
   const items = [
@@ -199,5 +286,5 @@ export function targets(scene, yard, art) {
           -1.48 * Math.min(1, Math.sin(Math.PI * recoil) * 2.7)
     }
   }
-  return { items, update }
+  return { items, update, shadows: movingShadows(scene, items, yard.sunlight) }
 }

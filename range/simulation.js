@@ -93,7 +93,7 @@ export function fresh() {
     reload: 0,
     shots: 0,
     hits: 0,
-    flash: 0,
+    lastShot: -Infinity,
     up: 0,
     side: 0,
     kick: 0,
@@ -107,6 +107,12 @@ export function fresh() {
 }
 export const follow = (v, to, speed, dt) =>
   to + (v - to) * Math.exp(-dt * speed)
+// Measured on the 1.65 s Kestrel clip. Store phase so timing follows the slider.
+const reloadCues = [
+  [0.35 / 1.65, 'release'],
+  [1.15 / 1.65, 'seat'],
+  [1.29 / 1.65, 'bolt'],
+]
 export function startReload(s) {
   if (s.reload || s.mag === 30) return false
   s.reload = 0.00001
@@ -128,12 +134,13 @@ export function tick(s, c, input, dt, fire, rack) {
   s.bloom *= decay
   s.kick *= Math.exp(-dt * 24)
   s.roll *= Math.exp(-dt * 21)
-  s.flash -= dt
+
   if (s.reload) {
     const prev = s.reload
     s.reload += (dt * 1000) / c.reload
-    if (prev < 0.25 && s.reload >= 0.25) rack(0)
-    if (prev < 0.73 && s.reload >= 0.73) rack(1)
+    for (const [marker, cue] of reloadCues) {
+      if (prev < marker && s.reload >= marker) rack(cue)
+    }
     if (s.reload >= 1) {
       s.mag = 30
       s.reload = 0
@@ -150,6 +157,7 @@ export function tick(s, c, input, dt, fire, rack) {
     s.next = (s.time - s.next < dt ? s.next : s.time) + delay
     s.mag--
     s.shots++
+    s.lastShot = s.time
     fire(
       (1 - s.aim) * c.spread * (1 + s.step * 0.42) +
         s.bloom * (1 - 0.8 * s.aim),
@@ -157,7 +165,6 @@ export function tick(s, c, input, dt, fire, rack) {
     s.up += c.climb
     s.side += (Math.random() * 2 - 1) * c.drift
     s.bloom += c.bloom
-    s.flash = 0.04
     s.kick += 0.049 * c.kick
     s.roll += (Math.random() - 0.5) * 0.079 * c.kick
     if (!s.mag) startReload(s)

@@ -26,7 +26,7 @@ For [2D or 3D combat](https://akatz-game-dev.akatz-ai.chatgpt.site/#combat), sta
 
 Click to capture the mouse. Use WASD to move, Shift to sprint, C to crouch, Space to jump, left click to fire, right click to aim and R to reload. T opens live tuning, G switches between practice and a timed ten-hit drill, and X resets. On touchscreens use the stick and drag to look. Compare Classic, Swift and Heavy, or adjust one parameter at a time. Settings and unmodified profile records stay in browser storage.
 
-This is an original Three.js test scene. The weapon, articulated robot, timings and synthesized effects were built for the range. The [FPS index](skills/akatz-game-dev/references/fps/index.md) explains the choices. The [Patch asset manifest](range/credits.json) includes seven Poly Haven entries with file hashes. The builder checks these files before bundling. The range needs WebGL 2 and an HTTP origin. Serve an extracted game ZIP from its root. All runtime files are local.
+This is an original Three.js test scene. The [Kestrel rig by Nice Labs](https://nicelabs.itch.io/kestrel-free-fps-rifle) provides the rifle, skinned arms and two animation clips. We added an optic, surface shading, shot and reload blending, a moving training robot and nine edited effects from OpenAI Sound. See the [animation and audio notes](design/range.md) for the reference footage and playtest. The [FPS index](skills/akatz-game-dev/references/fps/index.md) explains the choices. The [Patch asset manifest](range/credits.json) includes seven Poly Haven entries with file hashes. The builder checks these files before bundling. The range needs WebGL 2 and an HTTP origin. Serve an extracted game ZIP from its root. All runtime files are local.
 
 ## Maintain the guide
 

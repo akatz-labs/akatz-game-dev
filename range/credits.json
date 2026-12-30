@@ -103,5 +103,23 @@
       "license": "CC0-1.0",
       "credit": "\"Container Side\" by Dimitrios Savva (Poly Haven, https://polyhaven.com/a/container_side), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file."
     }
+  ],
+  "range": [
+    {
+      "id": "kestrel",
+      "credit": "Kestrel by Nice Labs. Skinned first-person arms and rifle with Shoot and Reload clips. Range 04 adds an optic, contact shading, detail UVs, sleeve smoothing and animation blending.",
+      "source": "https://nicelabs.itch.io/kestrel-free-fps-rifle",
+      "original_sha256": "bb24f6ed86159c087508d52cf4750838a1924e35e06b18eca1726050a9d49814",
+      "files": {
+        "kestrel.glb": "375168e2ede49b32f3216db6d1cab74c5db2fba0d6fb59a951e6adf42e04ed6d"
+      }
+    },
+    {
+      "id": "effects",
+      "credit": "Generated for Range 04 with OpenAI Sound. Rifle, mechanism, plate and gravel recordings edited into nine cues.",
+      "files": {
+        "effects.wav": "293f95abe7fb9a51bebcdcf1334187d3e7eee4cd0cbe051634c0c3d286bb927a"
+      }
+    }
   ]
 }

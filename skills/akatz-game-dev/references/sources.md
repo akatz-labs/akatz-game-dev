@@ -52,6 +52,18 @@ P11 contains shortened paths. Twelve inferred matches pair the visible owner or 
 
 [Jessica Daniels · Combat notes (@jessica74087045)](https://x.com/jessica74087045/status/2138085409858994182) — Card map for the Combat chapter. Phases (2, 3, 12), contact (8, 11, 14), chains (13, 15, 17), reactions (9, 10), parry (18, 19), impact (1, 4, 5, 16) and camera (6, 7, 20). The 2D and 3D adaptations, timing diagram and playtests are Akatz examples.
 
+## P13
+
+[MW2 weapon reload showcase](https://www.youtube.com/watch?v=04SPs4_CJLU&t=75s) — Look at the support hand leaving the frame and the return to the sightline.
+
+## P14
+
+[tZveig · reload comparison](https://www.youtube.com/watch?v=GxoXBORrM8A&t=175s) — Compare the quick roll, magazine exchange and settling poses in two editions.
+
+## P15
+
+[M4A1 multiplayer footage](https://www.youtube.com/watch?v=bdBxdMsuLSc&t=163s) — Watch how much of the sight picture remains visible through a burst.
+
 ## R1
 
 [mrdoob/three.js](https://github.com/mrdoob/three.js) — Compose rendering and scene management with separate gameplay services. P9
@@ -223,3 +235,7 @@ P11 contains shortened paths. Twelve inferred matches pair the visible owner or 
 ## D7
 
 [Patch asset plans](https://docs.patch.gg/api-reference/assets/plan-adding-assets-to-a-project) — Prepared files, variants, hashes and credits for browser games.
+
+## D8
+
+[Nice Labs · Kestrel](https://nicelabs.itch.io/kestrel-free-fps-rifle) — Source of the skinned arms and rifle, Shoot and Reload clips in Range 04.
