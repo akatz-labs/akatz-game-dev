@@ -52,7 +52,17 @@ export function sound(config, wav, report) {
     }
   }
   function enable() {
-    if (!Context || !config.volume || ctx?.state === 'running') return
+    if (!Context || !config.volume) return
+    // iOS can keep a running context silent on its default audio route.
+    // Request playback on the gesture that starts play, and again if the
+    // system resets routing while the Web Audio clock is still running.
+    try {
+      const session = window.navigator.audioSession
+      if (session && session.type !== 'playback') session.type = 'playback'
+    } catch {
+      // Embedded browsers may expose a read-only session. Still try Web Audio.
+    }
+    if (ctx?.state === 'running') return
     try {
       if (!ctx || ctx.state === 'closed') open()
       // A mobile browser can defer an earlier resume until touchend or click.
@@ -100,15 +110,6 @@ export function sound(config, wav, report) {
   return {
     enable,
     test() {
-      // Request media playback only on an explicit sound check. On iOS this
-      // can change routing and interrupt other apps playing audio.
-      if (window.navigator.audioSession) {
-        try {
-          window.navigator.audioSession.type = 'playback'
-        } catch {
-          // Some web views expose a read-only audio session. Keep Web Audio.
-        }
-      }
       enable()
       whenReady(() => play('steel', 0.65))
     },

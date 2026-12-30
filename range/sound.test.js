@@ -8,9 +8,9 @@ const wav = readFileSync(new URL('./assets/effects.wav', import.meta.url))
 
 test('touch retries a blocked start and recovers interrupted audio without stacking shots', async (t) => {
   const played = []
-  const config = { volume: 0.55 }
+  const config = { volume: 0 }
   const audioSession = { type: 'auto' }
-  let ctx, label
+  let ctx, label, routeAtOpen
   const connect = (target) => target
   class Context {
     state = 'suspended'
@@ -18,6 +18,7 @@ test('touch retries a blocked start and recovers interrupted audio without stack
     currentTime = 0
     attempts = 0
     constructor() {
+      routeAtOpen = audioSession.type
       ctx = this
     }
     async resume() {
@@ -52,6 +53,12 @@ test('touch retries a blocked start and recovers interrupted audio without stack
     label = message
   })
   audio.enable()
+  assert.equal(audioSession.type, 'auto')
+  assert.equal(ctx, undefined)
+
+  config.volume = 0.55
+  audio.enable()
+  assert.equal(routeAtOpen, 'playback')
   await Promise.resolve()
   assert.equal(label, 'Tap to resume audio')
   audio.shot()
@@ -69,12 +76,18 @@ test('touch retries a blocked start and recovers interrupted audio without stack
   assert.equal(samples.length, (wav.length - 44) / 2)
   assert.ok(samples.some((n) => n > 0.1))
   assert.ok(samples.some((n) => n < -0.1))
-  assert.equal(audioSession.type, 'auto')
+  // The platform may reset routing even if the Web Audio clock is running.
+  audioSession.type = 'auto'
+  audio.enable()
+  assert.equal(audioSession.type, 'playback')
+  assert.equal(played.length, 1)
 
   ctx.state = 'interrupted'
-  audio.test()
+  audioSession.type = 'auto'
+  audio.enable()
   assert.equal(audioSession.type, 'playback')
   assert.equal(ctx.state, 'running')
+  audio.test()
   assert.deepEqual(played[1].cue, cues.steel)
 
   config.volume = 0
@@ -86,8 +99,10 @@ test('touch retries a blocked start and recovers interrupted audio without stack
   const old = ctx
   old.state = 'closed'
   config.volume = 0.55
+  window.navigator.audioSession = Object.freeze({ type: 'auto' })
   audio.enable()
   assert.notEqual(ctx, old)
+  delete window.navigator.audioSession
   audio.enable()
   audio.reload('bolt')
   assert.deepEqual(played[2].cue, cues.bolt)
