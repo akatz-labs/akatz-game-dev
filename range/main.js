@@ -361,7 +361,9 @@ async function play() {
   })
   document.addEventListener('keyup', (e) => keys.delete(e.code))
   document.addEventListener('pointerlockchange', () => {
-    clearInput()
+    // Lock can already be observable to the first aim event before this
+    // notification runs. Only an unlock should discard held controls.
+    if (!locked()) clearInput()
     instructions()
   })
   document.addEventListener('pointerlockerror', () => {
