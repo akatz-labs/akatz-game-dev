@@ -120,6 +120,28 @@
       "files": {
         "effects.wav": "293f95abe7fb9a51bebcdcf1334187d3e7eee4cd0cbe051634c0c3d286bb927a"
       }
+    },
+    {
+      "id": "mapsynth",
+      "credit": "MapSynth by xirtus. Range 04 uses seeded gravel and fractured sandstone as detail layers over the Poly Haven surfaces.",
+      "source": "https://github.com/xirtus/Mapsynth/tree/5c0d7053427b25936bfa1a5208ef1c226f54d26e",
+      "packing": "Linear RGBA. OpenGL normal XY, mean-centered albedo detail and roughness.",
+      "recipes": {
+        "gravel.webp": {
+          "preset": "rocky_gravel",
+          "seed": 428,
+          "size": 512
+        },
+        "stone.webp": {
+          "preset": "sandstone_cracks",
+          "seed": 47,
+          "size": 384
+        }
+      },
+      "files": {
+        "gravel.webp": "f069d8eb7a725b2e3f30bdc6d480634b03119f535e6c693c196da2395f1c05aa",
+        "stone.webp": "4420063aa9dc26cc0bd5710898d4bea2d74c18d9958697a16bf72bbdeb879c9e"
+      }
     }
   ]
 }

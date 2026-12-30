@@ -1,0 +1,61 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import * as T from 'three'
+import { box } from './model.js'
+import { loadDetail, offsetTile, surface } from './surfaces.js'
+
+const art = { grit: new T.Texture(), 'grit-n': new T.Texture() }
+
+test('the lane and markings share a linear detail tile and a single shader', async () => {
+  const detail = await loadDetail(
+    { loadAsync: async () => new T.Texture() },
+    'gravel',
+  )
+  assert.equal(detail.colorSpace, T.NoColorSpace)
+  assert.equal(detail.wrapS, T.RepeatWrapping)
+  assert.equal(detail.wrapT, T.RepeatWrapping)
+  const options = { detail, strength: 0.6, period: 0.91 }
+  const lane = surface(art, 'grit', 0xdbc8ae, 5.5, options)
+  const line = surface(art, 'grit', 0xdbc8ae, 5.5, {
+    ...options,
+    stripe: 0xe49b28,
+  })
+  assert.equal(lane.customProgramCacheKey(), line.customProgramCacheKey())
+  for (const mat of [lane, line]) {
+    const shader = {
+      uniforms: {},
+      fragmentShader: T.ShaderLib.standard.fragmentShader,
+    }
+    mat.onBeforeCompile(shader)
+    assert.equal(shader.uniforms.detailMap.value, detail)
+    assert.equal(shader.uniforms.detailScale.value, 5.5 / 0.91)
+    assert.match(shader.fragmentShader, /texture2D\(detailMap, detailUv\)/)
+    assert.match(shader.fragmentShader, /roughnessFactor = mix/)
+    assert.match(shader.fragmentShader, /tbn \* baseN/)
+  }
+  const mesh = box(new T.Group(), line, 0, 0, 0, 2, 0.01, 0.09)
+  const uv = mesh.geometry.attributes.uv
+  const u = uv.getX(8),
+    v = uv.getY(8)
+  offsetTile(mesh, 1.1, -2.75)
+  assert.ok(Math.abs(uv.getX(8) - u - 0.2) < 1e-6)
+  assert.ok(Math.abs(uv.getY(8) - v + 0.5) < 1e-6)
+})
+
+test('missing detail preserves the original maps and solid stripe color', async (t) => {
+  t.mock.method(console, 'warn', () => {})
+  const detail = await loadDetail(
+    {
+      loadAsync: async () => {
+        throw Error('offline')
+      },
+    },
+    'gravel',
+  )
+  const floor = surface(art, 'grit', 0xdbc8ae, 5.5, { detail })
+  assert.equal(floor.map, art.grit)
+  assert.equal(floor.normalMap, art['grit-n'])
+  const line = surface(art, 'grit', 0xdbc8ae, 5.5, { detail, stripe: 0xe49b28 })
+  assert.equal(line.color.getHex(), 0xe49b28)
+  assert.equal(line.map, null)
+})

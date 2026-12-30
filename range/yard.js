@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { loadDetail, offsetTile, surface } from './surfaces.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import {
@@ -72,6 +73,9 @@ export async function loadArt() {
       }
       art[file.split('.')[0]] = map
     }),
+    ...['gravel', 'stone'].map(async (name) => {
+      art[name] = await loadDetail(textures, name)
+    }),
     ...['case', 'barrier', 'drum'].map(async (key) => {
       const { scene } = await models.loadAsync('assets/' + key + '.glb')
       scene.traverse((m) => {
@@ -114,21 +118,29 @@ export function makeYard(scene, art) {
     blockers.push(bb)
     colliders.push(bb)
   }
-  function surface(id, color, size) {
-    const mat = metal(color, 0.04, 0.88, {
-      map: art[id],
-      normalMap: art[id + '-n'],
-    })
-    mat.userData.tile = size
-    return mat
+  const stone = { detail: art.stone, period: 1.37, strength: 0.53 }
+  const gravel = { detail: art.gravel, period: 0.91, strength: 0.61 }
+  const cement = surface(art, 'cement', 0xd5cabb, 3.1, stone),
+    steel = surface(art, 'steel', 0xb48190, 3.6)
+  const lane = (stripe) =>
+    surface(art, 'grit', 0xdbc8ae, 5.5, { ...gravel, stripe })
+  const dust = lane(),
+    ochre = lane(0xe49b28),
+    chalk = lane(0xeee3c5)
+  const ground = box(solid, dust, 0, -0.16, -14, 125, 0.32, 112)
+  const { width, depth } = ground.geometry.parameters
+  function stripe(mat, x, y, z, w, h, d) {
+    // Top face UVs run along +X and -Z from the ground's lower left corner.
+    const mark = box(solid, mat, x, y, z, w, h, d)
+    offsetTile(
+      mark,
+      x - ground.position.x + (width - w) / 2,
+      ground.position.z - z + (depth - d) / 2,
+    )
   }
-  const cement = surface('cement', 0xd5cabb, 3.1),
-    dust = surface('grit', 0xdbc8ae, 5.5),
-    steel = surface('steel', 0xb48190, 3.6)
   const rail = metal(0x3e4446, 0.6),
     coal = metal(0x24282a),
     yellow = metal(0xe49b28),
-    white = metal(0xeee3c5),
     lamp = paint(0xffedb6)
   const halo = radial()
   const shade = new T.MeshBasicMaterial({
@@ -148,7 +160,6 @@ export function makeYard(scene, art) {
   let seed = 428
   const rand = () =>
     (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
-  box(solid, dust, 0, -0.16, -14, 125, 0.32, 112)
   function prop(id, x, z, angle = 0, scale = 1, y = 0) {
     const obj = art[id].clone()
     obj.rotation.y = angle
@@ -168,7 +179,17 @@ export function makeYard(scene, art) {
     for (let i = 0; i < 9; i++) {
       const z = 6 - i * 5,
         h = i < 2 ? 4.25 : 3.15
-      box(solid, i % 3 === 2 ? steel : cement, x, h / 2, z, 0.45, h, 4.99)
+      const panel = box(
+        solid,
+        i % 3 === 2 ? steel : cement,
+        x,
+        h / 2,
+        z,
+        0.45,
+        h,
+        4.99,
+      )
+      if (panel.material === cement) offsetTile(panel, z * side, 0.61 * i)
       box(solid, rail, x, h, z, 0.56, 0.13, 5)
       box(solid, rail, x, 0.14, z, 0.62, 0.28, 5)
       box(solid, rail, x - side * 0.24, h / 2, z + 2.46, 0.16, h + 0.4, 0.18)
@@ -188,8 +209,8 @@ export function makeYard(scene, art) {
     }
     for (let i = 0; i < 11; i++) {
       const z = 5 - 3.65 * i
-      box(solid, yellow, side * 5.3, 0.008, z, 0.09, 0.009, 2.65)
-      if (i % 2 === 0) box(solid, white, side * 5, 0.009, z, 0.32, 0.01, 0.085)
+      stripe(ochre, side * 5.3, 0.008, z, 0.09, 0.009, 2.65)
+      if (i % 2 === 0) stripe(chalk, side * 5, 0.009, z, 0.32, 0.01, 0.085)
     }
     for (let i = 0; i < 3; i++)
       box(
@@ -236,7 +257,22 @@ export function makeYard(scene, art) {
       ).rotation.z = -0.35
   }
   for (const z of [-37, 10]) {
-    box(solid, cement, 0, 2, z, 19, 4, 0.5)
+    // Hide UV transitions behind the upright rails along the end walls.
+    for (let i = -5; i < 5; i++) {
+      const left = Math.max(-9.5, 2 * i),
+        right = Math.min(9.5, 2 * i + 2)
+      const panel = box(
+        solid,
+        cement,
+        (left + right) / 2,
+        2,
+        z,
+        right - left,
+        4,
+        0.5,
+      )
+      offsetTile(panel, i * 1.77, i * 0.81 + z)
+    }
     box(solid, coal, 0, 4, z, 19, 0.16, 0.6)
     for (let i = -4; i <= 4; i++) box(solid, rail, i * 2, 2, z, 0.13, 4.2, 0.68)
   }
@@ -244,9 +280,9 @@ export function makeYard(scene, art) {
     decal(detailing, label('40 M'), x, 2.95, -36.62, 3.6, 1.08)
   decal(detailing, label('RANGE   04'), 0, 2, 9.64, 7, 1.6, Math.PI)
   for (let z of [3, -5, -15, -25]) {
-    box(solid, white, 0, 0.01, z, 10.7, 0.015, 0.07)
+    stripe(chalk, 0, 0.01, z, 10.7, 0.015, 0.07)
     for (let side of [-1, 1])
-      box(solid, yellow, side * 5.1, 0.014, z, 0.45, 0.015, 0.19)
+      stripe(ochre, side * 5.1, 0.014, z, 0.45, 0.015, 0.19)
   }
   // Elevated gantry, range control tower, work lights and overhead power.
   box(solid, rail, 0, 5.48, -16, 22, 0.45, 1.8)
@@ -303,7 +339,7 @@ export function makeYard(scene, art) {
   decal(detailing, label('R04'), 9.9, 6.35, -19.87, 3.4, 1.38)
   batch(tower)
   const cliffs = [0x6f6e70, 0x7a736f, 0x5d5b5d].map((color) =>
-    metal(color, 0, 0.97, { map: art.grit }),
+    surface(art, 'cement', color, 5.7, { ...stone, strength: 0.95 }),
   )
   const rocks = [metal(0x92674b), metal(0xab7957), metal(0x775b46)]
   for (let i = 0; i < 85; i++) {
@@ -316,6 +352,9 @@ export function makeYard(scene, art) {
       0,
       22 - rand() * 90,
     )
+    const uv = m.geometry.attributes.uv
+    for (let j = 0; j < uv.count; j++)
+      uv.setXY(j, uv.getX(j) * 5 + i * 0.32, uv.getY(j) * 2)
     const points = m.geometry.attributes.position
     for (let j = 0; j < points.count; j++) {
       const a = points.getX(j),

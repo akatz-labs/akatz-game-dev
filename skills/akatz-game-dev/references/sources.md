@@ -208,6 +208,10 @@ P11 contains shortened paths. Twelve inferred matches pair the visible owner or 
 
 [waltwildwest/wind-splat](https://github.com/waltwildwest/wind-splat) — Seekable animated Gaussian records. Compare decode speed as well as bytes. P10 · companion
 
+## R37
+
+[xirtus/Mapsynth](https://github.com/xirtus/Mapsynth) — Seeded material synthesis, fitted surface presets and OpenGL normal maps. Range 04 uses baked gravel and sandstone detail.
+
 ## D1
 
 [Patch MCP](https://docs.patch.gg/mcp-server) — Connection, guide and asset tools.

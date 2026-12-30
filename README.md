@@ -28,6 +28,19 @@ Click to capture the mouse. Use WASD to move, Shift to sprint, C to crouch, Spac
 
 This is an original Three.js test scene. The [Kestrel rig by Nice Labs](https://nicelabs.itch.io/kestrel-free-fps-rifle) provides the rifle, skinned arms and two animation clips. We added an optic, surface shading, shot and reload blending, a moving training robot and nine edited effects from OpenAI Sound. See the [animation and audio notes](design/range.md) for the reference footage and playtest. The [FPS index](skills/akatz-game-dev/references/fps/index.md) explains the choices. The [Patch asset manifest](range/credits.json) includes seven Poly Haven entries with file hashes. The builder checks these files before bundling. The range needs WebGL 2 and an HTTP origin. Serve an extracted game ZIP from its root. All runtime files are local.
 
+### Regenerate surface detail
+
+Range 04 layers two shared [MapSynth](https://github.com/xirtus/Mapsynth/tree/5c0d7053427b25936bfa1a5208ef1c226f54d26e) tiles over its scans. The game and standard build use the committed WebP files. Rust and uv are only needed to regenerate them. Use the linked source revision and run the following from the game repository.
+
+```sh
+cargo build --locked --release --bin mapsynth --manifest-path /path/to/Mapsynth/Cargo.toml
+uv run scripts/bake_surfaces.py /path/to/Mapsynth
+```
+
+The second command checks reproducibility without changing the assets. To create a variant, edit the MapSynth recipes in [credits.json](range/credits.json), rerun the second command with `--write` and run `npm run build`. Inspect the changed maps and hashes together. The pinned CLI reads the seed from the preset. The baker edits a temporary copy and packs normal XY, centered tone and roughness into linear RGBA. Keep alpha unpremultiplied.
+
+[Surface shading](range/surfaces.js) samples each detail tile at two scales. [Yard materials](range/yard.js) set the repeat length and blend strength. The 512 px gravel covers 0.91 m and follows the lane paint. The 384 px sandstone covers 1.37 m on walls. The distant cliffs use a coarser UV layout. If a detail file fails to load, the base maps remain available. Follow the [comparison checks](skills/akatz-game-dev/references/graphics/procedural.md) before adopting a different bake.
+
 ## Maintain the guide
 
 Edit the Markdown under `skills/akatz-game-dev/references/`. Add a topic by following a neighboring file’s structure and linking it in that chapter’s index. Use stable IDs in the [source ledger](skills/akatz-game-dev/references/sources.md). Include the problem, observable test and source attribution. For a new chapter, add its entry to SKILL.md and web/chapters.json with an image, alt text and credit.
