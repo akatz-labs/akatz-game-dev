@@ -3,6 +3,7 @@ import { loadArt, makeYard } from './yard.js'
 import { rifle, loadRifle } from './rifle.js'
 import { targets } from './targets.js'
 import { sound } from './sound.js'
+import wav from './assets/effects.wav'
 import {
   presets,
   sliders,
@@ -41,7 +42,32 @@ try {
     'Storage unavailable. Changes apply to this session.'
 }
 const settings = { ...presets[profile], ...options }
-const audio = sound(settings)
+const audio = sound(settings, wav, (message) => {
+  el('audioStatus').textContent = message
+  el('testSound').textContent = settings.volume ? 'Test sound' : 'Enable sound'
+})
+// Touch release and click are activation events on browsers that reject
+// pointerdown. Also recover after a tab switch or phone interruption.
+for (const event of [
+  'pointerdown',
+  'pointerup',
+  'touchend',
+  'click',
+  'keydown',
+]) {
+  document.addEventListener(event, audio.enable, {
+    capture: true,
+    passive: true,
+  })
+}
+el('testSound').onclick = () => {
+  if (!settings.volume) {
+    settings.volume = presets[profile].volume
+    reflect()
+    save()
+  }
+  audio.test()
+}
 const s = fresh()
 let trial = false,
   start = null,
@@ -116,7 +142,7 @@ async function play() {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(67, 1, 0.045, 200)
   camera.rotation.order = 'YXZ'
-  const [art, model] = await Promise.all([loadArt(), loadRifle(), audio.load()])
+  const [art, model] = await Promise.all([loadArt(), loadRifle()])
   const yard = makeYard(scene, art),
     gun = rifle(art, model),
     range = targets(scene, yard, art)
@@ -351,7 +377,6 @@ async function play() {
     }
     if (['Space', 'KeyC', 'KeyW', 'KeyS', 'KeyA', 'KeyD'].includes(e.code))
       e.preventDefault()
-    if (!e.repeat) audio.enable()
     keys.add(e.code)
     if (e.repeat) return
     if (e.code === 'KeyX') reset()
@@ -373,7 +398,6 @@ async function play() {
   window.addEventListener('blur', clearInput)
   canvas.oncontextmenu = (e) => e.preventDefault()
   canvas.onpointerdown = (e) => {
-    audio.enable()
     if (!panel.hidden) {
       closePanel()
       if (e.pointerType === 'touch') return
@@ -464,7 +488,6 @@ async function play() {
       'translate(' + stickX * 38 + 'px,' + stickY * 38 + 'px)'
   }
   pad.onpointerdown = (e) => {
-    audio.enable()
     pad.setPointerCapture(e.pointerId)
     stick(e)
   }
@@ -476,7 +499,6 @@ async function play() {
     pad.firstElementChild.style.transform = ''
   }
   el('fire').onpointerdown = (e) => {
-    audio.enable()
     if (finish !== null) {
       reset()
       return

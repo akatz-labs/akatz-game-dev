@@ -2,6 +2,7 @@
 import hashlib
 import json
 import shutil
+import struct
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -23,6 +24,13 @@ def copy_assets(source: Path, target: Path):
             data = (source / 'assets' / name).read_bytes()
             if hashlib.sha256(data).hexdigest() != expected:
                 raise ValueError(f'Unexpected contents for {name}')
+            if name == 'effects.wav':
+                # The runtime copies signed samples straight into Web Audio.
+                header = struct.pack('<4sI8sIHHIIHH4sI', b'RIFF', len(data) - 8,
+                                     b'WAVEfmt ', 16, 1, 1, 48000, 96000, 2, 16,
+                                     b'data', len(data) - 44)
+                if not data.startswith(header) or len(data) % 2:
+                    raise ValueError('Expected mono 48 kHz PCM16 effects.wav')
             (assets / name).write_bytes(data)
             if not is_patch:
                 continue
@@ -41,7 +49,7 @@ def build_range(root: Path, dist: Path, build: Path):
         credits = copy_assets(source, target)
         subprocess.run([
             root / 'node_modules/.bin/esbuild', 'range/main.js', '--bundle',
-            '--minify', '--format=esm', '--outfile=' + str(target / 'game.js'),
+            '--minify', '--format=esm', '--loader:.wav=binary', '--outfile=' + str(target / 'game.js'),
         ], cwd=root, check=True)
         for name in ['range.css', 'index.html', 'credits.json']:
             shutil.copyfile(source / name, target / name)

@@ -298,6 +298,24 @@ h2 {
   font-size: 25px;
   padding-inline: 12px;
 }
+.sound-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: #c2dfed;
+}
+#testSound {
+  flex-shrink: 0;
+  font-size: 14px;
+  padding: 0 10px;
+  border: 1px solid var(--c);
+  color: var(--c);
+}
+#testSound:active {
+  color: #06111e;
+}
 #presets {
   display: flex;
   gap: 6px;
