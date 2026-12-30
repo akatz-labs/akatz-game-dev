@@ -12,7 +12,8 @@ Follow the player's problem. For a focused fix, read one row’s index and the r
 - [Graphics](references/graphics/index.md) for flat materials, fog, light shafts, water reflections, focus or exposure.
 - [Character animation](references/animation/index.md) for sliding feet, stiff hands, rigging, 2D deformation or animated splats.
 - [Gameplay](references/gameplay/index.md) for late jumps, dashes, camera discomfort, aim, touch and contact response.
-- [Game mechanics](references/mechanics/index.md) for unfair attacks, timing, combos, risk, upgrades and rule interactions.
+- [Combat](references/combat/index.md) for 2D or 3D strikes, hitboxes, buffered combos, cancels, parries, knockback, hitstop and finishers.
+- [Game mechanics](references/mechanics/index.md) for group attack slots, scoring, risk, upgrades and rule interactions.
 - [Game systems](references/systems/index.md) for the second run, resources, saves, retries, ghosts and multiplayer state.
 - [World design](references/worlds/index.md) for level flow, procedural terrain, foliage, rooms and city windows.
 - [Sound and effects](references/feedback/index.md) for impacts, spatial audio, dialogue, VFX and HUD feedback.

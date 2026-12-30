@@ -109,3 +109,10 @@ dialog img{width:100%;height:calc(100% - 56px);object-fit:contain}
 body:has(dialog[open]){overflow:hidden}
 nav .github{font-size:15px}
 @media(max-width:890px){nav .github{display:none}}
+#combat figcaption{background:none;padding:0 12px 4px}
+#combat figure{background:#153149}
+@media(max-width:440px){
+  #combat figure{aspect-ratio:auto}
+  #combat .enlarge{aspect-ratio:780/306;height:auto}
+  #combat figcaption{position:static;padding:0 12px 8px}
+}

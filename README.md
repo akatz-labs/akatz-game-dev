@@ -2,7 +2,7 @@
 
 [Explore the illustrated guide](https://akatz-game-dev.akatz-ai.chatgpt.site/) · [Download the skill](https://akatz-game-dev.akatz-ai.chatgpt.site/akatz-game-dev.zip) · [Read the entry point](skills/akatz-game-dev/SKILL.md)
 
-A game development skill for coding agents. The entry point routes a task to one of ten short indexes. Each guide includes implementation choices, a way to test the result, an example prompt and links to the people and projects behind it.
+A game development skill for coding agents. The entry point routes a task to one of eleven short indexes. Each guide includes implementation choices, a way to test the result, an example prompt and links to the people and projects behind it.
 
 ## Install
 
@@ -18,6 +18,8 @@ Alternatively, extract the ZIP into your agent’s skills directory. For Codex, 
 
 That request goes to [character animation](skills/akatz-game-dev/references/animation/index.md) and [gait](skills/akatz-game-dev/references/animation/gait.md). A browser game can start with [the core loop](skills/akatz-game-dev/references/systems/loops.md) and [Patch asset discovery](skills/akatz-game-dev/references/browser/patch.md).
 
+For [2D or 3D combat](https://akatz-game-dev.akatz-ai.chatgpt.site/#combat), start with the [combat index](skills/akatz-game-dev/references/combat/index.md). For example, ask the agent to diagnose a sword that sometimes hits twice, then compare the contact trace with the weapon trail.
+
 ## Maintain the guide
 
 Edit the Markdown under `skills/akatz-game-dev/references/`. Add a topic by following a neighboring file’s structure and linking it in that chapter’s index. Use stable IDs in the [source ledger](skills/akatz-game-dev/references/sources.md). Include the problem, observable test and source attribution. For a new chapter, add its entry to SKILL.md and web/chapters.json with an image, alt text and credit.
@@ -28,6 +30,6 @@ Check keyboard navigation, phone layout, the clipboard fallback, image expansion
 
 ## Credits
 
-The [source ledger](skills/akatz-game-dev/references/sources.md) distinguishes direct links and inferred matches from shortened posts. The linked creators made the chapter examples. The hero is generated concept art. [Image provenance](design/images.json) records source URLs, hashes and derivative settings. The guide uses the Akatz Labs avatar, Geist and Inter.
+The [source ledger](skills/akatz-game-dev/references/sources.md) distinguishes direct links and inferred matches from shortened posts. The combat timing diagram is an Akatz illustration. Other chapter images come from the linked creators. The hero is generated concept art. [Image provenance](design/images.json) records source URLs, hashes and derivative settings. The guide uses the Akatz Labs avatar, Geist and Inter.
 
 Patch is optional. The skill contains guidance only. The tools, models, example games and accounts referenced in the guides stay separate.

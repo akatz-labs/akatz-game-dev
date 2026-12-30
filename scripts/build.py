@@ -91,9 +91,10 @@ def chapters(sources):
             topics.append(render_topic(path, sources, used))
         url = sources[card['source']][1]
         image = card['image']
+        extension = 'svg' if (WEB / 'media' / f'{image}.svg').is_file() else 'webp'
         loading = 'src' if i <= 2 else 'data-src'
         rows.append(f"""<article id="{slug}">
-        <figure><button class="enlarge" aria-label="View full image for {title}"><img {loading}="media/{image}.webp" alt="{escape(card['alt'])}" width="720" height="278" decoding="async"></button>
+        <figure><button class="enlarge" aria-label="View full image for {title}"><img {loading}="media/{image}.{extension}" alt="{escape(card['alt'])}" width="720" height="278" decoding="async"></button>
         <figcaption><a href="{escape(url)}">{escape(card['credit'])} ↗</a></figcaption></figure>
         <details class="chapter"><summary><span class="num">{i:02} ─</span><h3>{title}</h3></summary>
         <div class="topics">{''.join(topics)}</div></details><p class="intro">{intro}</p></article>""")
@@ -119,7 +120,7 @@ def main():
         css=(WEB / 'style.css').read_text(), script=(WEB / 'page.js').read_text(),
         directory=directory, credits=credits, chapters=count, guides=guides,
         github=github, digest=digest, archive=ZIP)
-    assets = sorted(set(re.findall(r'media/[a-z0-9-]+\.(?:woff2|webp)', page)))
+    assets = sorted(set(re.findall(r'media/[a-z0-9-]+\.(?:woff2|webp|svg)', page)))
     (DIST / 'media').mkdir(exist_ok=True)
     for asset in assets:
         (DIST / asset).write_bytes((WEB / asset).read_bytes())

@@ -21,6 +21,13 @@
     "alt": "A player approaches a sunlit courtyard under a canopy of trees."
   },
   {
+    "id": "combat",
+    "image": "combat",
+    "source": "P12",
+    "credit": "Combat notes \u00b7 Jessica Daniels",
+    "alt": "A sweep has six windup ticks, three active ticks and eight recovery ticks. Only the three amber ticks can deal damage."
+  },
+  {
     "id": "mechanics",
     "image": "little",
     "source": "R4",

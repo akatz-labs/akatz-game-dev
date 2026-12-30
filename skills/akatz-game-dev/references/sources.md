@@ -1,6 +1,6 @@
 # Sources and project map
 
-Reviewed 2026-12-29. Use the IDs to trace suggestions. These are original working notes informed by posts, illustrated cards, articles and upstream documentation. The procedures and tests are Akatz adaptations. Images in the companion guide are credited references. No benchmark, model or game output is implied.
+Updated 2026-12-30. Use the IDs to trace suggestions. These are original working notes informed by posts, illustrated cards, articles and upstream documentation. The procedures and tests are Akatz adaptations. Images in the companion guide are credited references. No benchmark, model or game output is implied.
 
 P11 contains shortened paths. Twelve inferred matches pair the visible owner or prefix with the task described. They may differ from the poster’s intended project or version. Repository names credit the upstream owners. Check the linked revision and installed version before adopting a tool.
 
@@ -47,6 +47,10 @@ P11 contains shortened paths. Twelve inferred matches pair the visible owner or 
 ## P11
 
 [Pablo Ochoa (@ochoalabs)](https://x.com/ochoalabs/status/2137870672080626153) — Fourteen production roles and project leads. Some URLs end mid-name.
+
+## P12
+
+[Jessica Daniels · Combat notes (@jessica74087045)](https://x.com/jessica74087045/status/2138085409858994182) — Card map for the Combat chapter. Phases (2, 3, 12), contact (8, 11, 14), chains (13, 15, 17), reactions (9, 10), parry (18, 19), impact (1, 4, 5, 16) and camera (6, 7, 20). The 2D and 3D adaptations, timing diagram and playtests are Akatz examples.
 
 ## R1
 
