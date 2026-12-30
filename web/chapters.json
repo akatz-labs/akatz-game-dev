@@ -28,6 +28,13 @@
     "alt": "A sweep has six windup ticks, three active ticks and eight recovery ticks. Only the three amber ticks can deal damage."
   },
   {
+    "id": "fps",
+    "image": "range",
+    "source": "D6",
+    "credit": "Akatz Labs \u00b7 Range 04",
+    "alt": "The starting view in Range 04 shows a moving orange robot, steel plates and a reflex sight at sunset."
+  },
+  {
     "id": "mechanics",
     "image": "little",
     "source": "R4",

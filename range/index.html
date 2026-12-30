@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Range 04 · Akatz Labs</title>
+    <link rel="stylesheet" href="range.css" />
+  </head>
+  <body>
+    <canvas
+      id="view"
+      tabindex="-1"
+      aria-label="Range 04. Click to capture mouse. Move with WASD, fire with left click, aim with right click. T opens tuning."
+    ></canvas>
+    <header>
+      <div class="brand"><i></i>RANGE 04</div>
+      <button id="mode" title="Switch between free practice and a timed drill">
+        Free practice
+      </button>
+      <div class="spacer"></div>
+      <button id="reset" aria-label="Reset run" title="Reset run (X)">↻</button>
+      <button id="help" aria-label="Controls">?</button>
+      <button id="tune" aria-controls="panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 5h20M2 12h20M2 19h20" />
+          <circle cx="8" cy="5" r="2.3" />
+          <circle cx="16" cy="12" r="2.3" />
+          <circle cx="10" cy="19" r="2.3" /></svg
+        >Tune <kbd>T</kbd>
+      </button>
+    </header>
+    <div id="reticle"><i></i><i></i><i></i><i></i></div>
+    <div id="dot"></div>
+    <div id="hit"></div>
+    <div id="score" class="hud">
+      <div id="hits">0 hits</div>
+      <div id="accuracy">0% accuracy</div>
+    </div>
+    <div id="ammo" class="hud">
+      <small id="weapon">AR–04 &nbsp; / &nbsp; AUTO</small
+      ><span id="mag">30</span> <em>/</em> ∞
+    </div>
+    <div id="drill" hidden></div>
+    <div id="toast" role="status"></div>
+    <div id="hint" class="hud">Loading range…</div>
+    <div class="pad" id="move"><i></i></div>
+    <div class="touch">
+      <button id="jump">Jump</button><button id="crouch">Duck</button
+      ><button id="reload">Reload</button><button id="aim">Aim</button
+      ><button id="fire">Fire</button>
+    </div>
+    <aside id="panel" hidden>
+      <div class="panel-head">
+        <h2>Live tuning</h2>
+        <button id="close" aria-label="Close panel">×</button>
+      </div>
+      <div id="controls" hidden>
+        <p>
+          Click the range to capture the mouse. If capture is unavailable, drag
+          to look. Click to fire once or hold F for automatic fire.
+        </p>
+        <dl>
+          <dt>W A S D</dt>
+          <dd>Move</dd>
+          <dt>Shift + W</dt>
+          <dd>Sprint</dd>
+          <dt>Space / C</dt>
+          <dd>Jump / crouch</dd>
+          <dt>Mouse 1 / 2</dt>
+          <dd>Fire / aim</dd>
+          <dt>R</dt>
+          <dd>Reload</dd>
+          <dt>T / Esc</dt>
+          <dd>Tune / release mouse</dd>
+          <dt>X / G</dt>
+          <dd>Reset / switch drill</dd>
+        </dl>
+        <p>
+          On touchscreens use the left stick, drag anywhere else to look and tap
+          Aim to toggle sights. Push the stick fully forward to sprint.
+        </p>
+        <p>
+          In the drill, drop ten targets as fast as you can. The timer starts on
+          your first shot. Your best time is saved per preset on this device.
+        </p>
+        <a href="./credits.json" target="_blank" rel="noopener"
+          >Patch asset credits</a
+        >
+      </div>
+      <div id="editor">
+        <div id="presets"></div>
+        <div id="sliders"></div>
+        <button id="defaults">Restore preset</button>
+        <p id="saved" role="status">
+          Changes apply immediately and save on this device.
+        </p>
+      </div>
+    </aside>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

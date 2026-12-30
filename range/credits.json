@@ -1,0 +1,107 @@
+{
+  "assets": [
+    {
+      "id": "polyhaven:dry_ground_rocks",
+      "credit": "\"Dry Ground Rocks\" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/dry_ground_rocks), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.",
+      "variant": "web",
+      "version": "8d8008c32f6f8165608b95e105e5937552accb49",
+      "files": {
+        "grit.jpg": "739a97a0856960eb51ee69078aa5e1b91172550d3d22fed03ff1a20d1aa8fb0f",
+        "grit-n.jpg": "d6693ad7436b5f5c6a9ef983706a35d7b936bc03f67d931c1c1eef22f6b314b7"
+      }
+    },
+    {
+      "id": "polyhaven:concrete_wall_003",
+      "credit": "\"Concrete Wall 003\" by Dimitrios Savva and Rico Cilliers (Poly Haven, https://polyhaven.com/a/concrete_wall_003), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.",
+      "variant": "web",
+      "version": "3ed549016391b1c6c6ffc9ec8a250ed3eff69097",
+      "files": {
+        "cement.jpg": "6e21ae26c8a4fc6bf2ded88b6f79318d023c3d94f3a335ab94c12bc5ee4ab979",
+        "cement-n.jpg": "181b47f23764e697cf493ad3fc764b430f5870645843e5104836710ad7a42df1"
+      }
+    },
+    {
+      "id": "polyhaven:concrete_road_barrier_02",
+      "credit": "\"Concrete Road Barrier 02\" by Amal Kumar (Poly Haven, https://polyhaven.com/a/concrete_road_barrier_02), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, simplified LODs added.",
+      "variant": "preview",
+      "version": "fbcefc03483cf10e19d91653f3f1b10112be436d",
+      "files": {
+        "barrier.glb": "c80120581994eb59c8b674da7dbe89d47039b859ee8ca2657c6e819cda73d0f9"
+      }
+    },
+    {
+      "id": "polyhaven:old_military_crate",
+      "credit": "\"Old Military Crate\" by Jack Mava (Poly Haven, https://polyhaven.com/a/old_military_crate), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, simplified LODs added.",
+      "variant": "preview",
+      "version": "03f2c68403869a77c2b3b4a7b2e2e2266ba616fa",
+      "files": {
+        "case.glb": "8c61cad705dfec3e1fc0d1cbdfc4eab180c9a7d9023ddb49c8cb73a302f36b69"
+      }
+    },
+    {
+      "id": "polyhaven:barrel_03",
+      "credit": "\"Barrel 03\" by Serhii Khromov (Poly Haven, https://polyhaven.com/a/barrel_03), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file.",
+      "variant": "preview",
+      "version": "c57f576af2df8ce2cfefe1190365213b5cb4f1ea",
+      "files": {
+        "drum.glb": "aadfb1d6d351458920b7a35a3589ea6af8414cb366d0dd3394ac52b06d8b0918"
+      }
+    },
+    {
+      "id": "polyhaven:metal_plate_02",
+      "credit": "\"Metal Plate 02\" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/metal_plate_02), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.",
+      "variant": "web",
+      "version": "9b37fd795ff54dbd956f155a26e8d675490690ea",
+      "files": {
+        "alloy.jpg": "1a3e5c1a17f7b8e22e7eb0b00ebf5352dfdeeba8a7378c1a83cd22c051713eae"
+      }
+    },
+    {
+      "id": "polyhaven:container_side",
+      "credit": "\"Container Side\" by Dimitrios Savva (Poly Haven, https://polyhaven.com/a/container_side), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.",
+      "variant": "web",
+      "version": "709515aa6952ffabfdf1d2238d89607f72378af7",
+      "files": {
+        "steel.jpg": "a53c610ee2be0258fca533197d33f1e81d0a23b8c5f314608592235e396a396b",
+        "steel-n.jpg": "1a810934e227e09e694a75073a1a04010e3a112787a060cc9883cfb0391d0527"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "id": "polyhaven:dry_ground_rocks",
+      "license": "CC0-1.0",
+      "credit": "\"Dry Ground Rocks\" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/dry_ground_rocks), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file."
+    },
+    {
+      "id": "polyhaven:concrete_wall_003",
+      "license": "CC0-1.0",
+      "credit": "\"Concrete Wall 003\" by Dimitrios Savva and Rico Cilliers (Poly Haven, https://polyhaven.com/a/concrete_wall_003), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file."
+    },
+    {
+      "id": "polyhaven:concrete_road_barrier_02",
+      "license": "CC0-1.0",
+      "credit": "\"Concrete Road Barrier 02\" by Amal Kumar (Poly Haven, https://polyhaven.com/a/concrete_road_barrier_02), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, simplified LODs added."
+    },
+    {
+      "id": "polyhaven:old_military_crate",
+      "license": "CC0-1.0",
+      "credit": "\"Old Military Crate\" by Jack Mava (Poly Haven, https://polyhaven.com/a/old_military_crate), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, simplified LODs added."
+    },
+    {
+      "id": "polyhaven:barrel_03",
+      "license": "CC0-1.0",
+      "credit": "\"Barrel 03\" by Serhii Khromov (Poly Haven, https://polyhaven.com/a/barrel_03), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file."
+    },
+    {
+      "id": "polyhaven:metal_plate_02",
+      "license": "CC0-1.0",
+      "credit": "\"Metal Plate 02\" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/metal_plate_02), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file."
+    },
+    {
+      "id": "polyhaven:container_side",
+      "license": "CC0-1.0",
+      "credit": "\"Container Side\" by Dimitrios Savva (Poly Haven, https://polyhaven.com/a/container_side), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file."
+    }
+  ]
+}

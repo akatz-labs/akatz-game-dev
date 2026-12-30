@@ -251,5 +251,28 @@
       "sha256": "d869176c0f08228fddf1256eb08268cd75d6035ae66fec3cf0a6360164f9c423"
     },
     "method": "WebP method 6, quality 76"
+  },
+  "range": {
+    "source": "Akatz Labs · Range 04 in-game frame at https://akatz-game-dev.akatz-ai.chatgpt.site/range/",
+    "source_sha256": "809e296081cd7d1219cc59baa5c1bba363d4911361d8c1110480ee4eb4c0cb9f",
+    "source_bytes": 271155,
+    "source_size": [
+      1280,
+      720
+    ],
+    "display_size": [
+      1280,
+      720
+    ],
+    "color": "ICC converted to sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "range.webp",
+      "width": 720,
+      "height": 405,
+      "bytes": 38968,
+      "sha256": "478faf640dc6e7d1fae364eec904a9bf917c6266b4d631c9019248d386e334f9"
+    },
+    "method": "WebP method 6, quality 82"
   }
 }

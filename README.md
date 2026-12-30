@@ -2,7 +2,7 @@
 
 [Explore the illustrated guide](https://akatz-game-dev.akatz-ai.chatgpt.site/) · [Download the skill](https://akatz-game-dev.akatz-ai.chatgpt.site/akatz-game-dev.zip) · [Read the entry point](skills/akatz-game-dev/SKILL.md)
 
-A game development skill for coding agents. The entry point routes a task to one of eleven short indexes. Each guide includes implementation choices, a way to test the result, an example prompt and links to the people and projects behind it.
+A game development skill for coding agents. The entry point routes a task to one of twelve short indexes. Each guide includes implementation choices, a way to test the result, an example prompt and links to the people and projects behind it.
 
 ## Install
 
@@ -20,16 +20,35 @@ That request goes to [character animation](skills/akatz-game-dev/references/anim
 
 For [2D or 3D combat](https://akatz-game-dev.akatz-ai.chatgpt.site/#combat), start with the [combat index](skills/akatz-game-dev/references/combat/index.md). For example, ask the agent to diagnose a sword that sometimes hits twice, then compare the contact trace with the weapon trail.
 
+## Range 04
+
+[Play the browser range](https://akatz-game-dev.akatz-ai.chatgpt.site/range/) · [Read the FPS chapter](https://akatz-game-dev.akatz-ai.chatgpt.site/#fps) · [Download the standalone game](https://akatz-game-dev.akatz-ai.chatgpt.site/range-04.zip)
+
+Click to capture the mouse. Use WASD to move, Shift to sprint, C to crouch, Space to jump, left click to fire, right click to aim and R to reload. T opens live tuning, G switches between practice and a timed ten-hit drill, and X resets. On touchscreens use the stick and drag to look. Compare Classic, Swift and Heavy, or adjust one parameter at a time. Settings and unmodified profile records stay in browser storage.
+
+This is an original Three.js test scene. The weapon, articulated robot, timings and synthesized effects were built for the range. The [FPS index](skills/akatz-game-dev/references/fps/index.md) explains the choices. The [Patch asset manifest](range/credits.json) includes seven Poly Haven entries with file hashes. The builder checks these files before bundling. The range needs WebGL 2 and an HTTP origin. Serve an extracted game ZIP from its root. All runtime files are local.
+
 ## Maintain the guide
 
 Edit the Markdown under `skills/akatz-game-dev/references/`. Add a topic by following a neighboring file’s structure and linking it in that chapter’s index. Use stable IDs in the [source ledger](skills/akatz-game-dev/references/sources.md). Include the problem, observable test and source attribution. For a new chapter, add its entry to SKILL.md and web/chapters.json with an image, alt text and credit.
 
-Run `python3 scripts/build.py` with Python 3.11 or later. The standard-library builder checks topic coverage and source usage. It generates the static site and ZIP under `dist/` plus a single-file offline copy at `build/Akatz-Game-Dev.html`. Deploy only the reviewed contents of `dist/`. Changing the repository does not update the hosted page automatically.
+This checkout links `.agents/skills/akatz-game-dev` to the maintained skill for project-only discovery. With Node.js 22+, npm and Python 3.11+, run the following from the repository root.
+
+```sh
+npm ci
+npm test
+npm run build
+python3 -m http.server --bind 127.0.0.1 --directory dist
+```
+
+The builder checks topic coverage and source usage. It generates the static site and ZIP under `dist/` plus a single-file offline copy at `build/Akatz-Game-Dev.html`. Deploy only the reviewed contents of `dist/`. Changing the repository does not update the hosted page automatically.
+
+For a future Patch release, use the individual files under `dist/range/` with `index.html` at the root and the separate `build/range-04.recipe.json` for the asset credits. The ZIP is for download. The build does not upload anything. Test controls, audio, pointer capture and asset loading inside a Patch draft before publishing.
 
 Check keyboard navigation, phone layout, the clipboard fallback, image expansion and ZIP extraction on each release. Compare the installed Markdown with the source folder. Keep the ZIP reachable without a repository login.
 
 ## Credits
 
-The [source ledger](skills/akatz-game-dev/references/sources.md) distinguishes direct links and inferred matches from shortened posts. The combat timing diagram is an Akatz illustration. Other chapter images come from the linked creators. The hero is generated concept art. [Image provenance](design/images.json) records source URLs, hashes and derivative settings. The guide uses the Akatz Labs avatar, Geist and Inter.
+The [source ledger](skills/akatz-game-dev/references/sources.md) distinguishes direct links and inferred matches from shortened posts. Akatz Labs drew the combat timing diagram and captured the Range 04 screenshot. Other chapter images come from the linked creators. The hero is generated concept art. [Image provenance](design/images.json) records source URLs, hashes and derivative settings. The guide uses the Akatz Labs avatar, Geist and Inter.
 
 Patch is optional. The skill contains guidance only. The tools, models, example games and accounts referenced in the guides stay separate.

@@ -215,3 +215,11 @@ P11 contains shortened paths. Twelve inferred matches pair the visible owner or 
 ## D5
 
 [Glenn Fiedler](https://gafferongames.com/post/fix_your_timestep/) — Fixed steps, catch-up and interpolation.
+
+## D6
+
+[Akatz Labs · Range 04](https://akatz-game-dev.akatz-ai.chatgpt.site/range/) — Playable FPS study. Handling values are original starting points for comparison.
+
+## D7
+
+[Patch asset plans](https://docs.patch.gg/api-reference/assets/plan-adding-assets-to-a-project) — Prepared files, variants, hashes and credits for browser games.

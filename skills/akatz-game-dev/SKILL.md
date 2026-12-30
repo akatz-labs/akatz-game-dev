@@ -1,6 +1,6 @@
 ---
 name: akatz-game-dev
-description: Build, critique or polish a playable game with a coding agent. Use for game feel, combat, progression, character animation, lighting, world design, asset integration, browser games with optional Patch MCP, and evidence-based playtesting across engines.
+description: Build, critique or polish a playable game with a coding agent. Use for game feel, combat, first-person shooters (FPS), recoil and aiming, progression, character animation, lighting, world design, asset integration, browser games with optional Patch MCP, and evidence-based playtesting across engines.
 ---
 
 # Akatz Game Dev
@@ -13,6 +13,7 @@ Follow the player's problem. For a focused fix, read one row’s index and the r
 - [Character animation](references/animation/index.md) for sliding feet, stiff hands, rigging, 2D deformation or animated splats.
 - [Gameplay](references/gameplay/index.md) for late jumps, dashes, camera discomfort, aim, touch and contact response.
 - [Combat](references/combat/index.md) for 2D or 3D strikes, hitboxes, buffered combos, cancels, parries, knockback, hitstop and finishers.
+- [First-person shooters](references/fps/index.md) for sprint-to-fire, ADS, hitscan, recoil, weapon rigs, target response and timed drills.
 - [Game mechanics](references/mechanics/index.md) for group attack slots, scoring, risk, upgrades and rule interactions.
 - [Game systems](references/systems/index.md) for the second run, resources, saves, retries, ghosts and multiplayer state.
 - [World design](references/worlds/index.md) for level flow, procedural terrain, foliage, rooms and city windows.
