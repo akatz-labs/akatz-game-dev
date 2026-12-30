@@ -1,0 +1,72 @@
+[
+  {
+    "id": "graphics",
+    "image": "dusk",
+    "source": "R35",
+    "credit": "Riley Stahura \u00b7 Dusk harbor",
+    "alt": "A lantern-lit street descends toward a cold mountain harbor."
+  },
+  {
+    "id": "animation",
+    "image": "gait",
+    "source": "P3",
+    "credit": "Superior \u00b7 Run cycle",
+    "alt": "Two side views compare running poses on the same hooded character."
+  },
+  {
+    "id": "gameplay",
+    "image": "canopy",
+    "source": "P1",
+    "credit": "Mike Yan \u00b7 Sera in Space",
+    "alt": "A player approaches a sunlit courtyard under a canopy of trees."
+  },
+  {
+    "id": "mechanics",
+    "image": "little",
+    "source": "R4",
+    "credit": "LittleJS \u00b7 Example games",
+    "alt": "Four sprite-based games with different scoring and obstacle patterns."
+  },
+  {
+    "id": "systems",
+    "image": "inn",
+    "source": "R35",
+    "credit": "Riley Stahura \u00b7 Inn interior",
+    "alt": "A lantern on a wooden counter illuminates an innkeeper."
+  },
+  {
+    "id": "worlds",
+    "image": "castle",
+    "source": "R8",
+    "credit": "mxgmn \u00b7 WaveFunctionCollapse",
+    "alt": "Three castle layouts assembled from the same modular parts."
+  },
+  {
+    "id": "feedback",
+    "image": "fluid",
+    "source": "R12",
+    "credit": "PavelDoGreat \u00b7 WebGL Fluid Simulation",
+    "alt": "Two colored plumes curl through a dark fluid simulation."
+  },
+  {
+    "id": "assets",
+    "image": "material",
+    "source": "R31",
+    "credit": "RodZill4 \u00b7 Material Maker",
+    "alt": "A procedural material node graph and shaded sphere."
+  },
+  {
+    "id": "browser",
+    "image": "terrain",
+    "source": "R6",
+    "credit": "ZyFou \u00b7 Procedural Terrains",
+    "alt": "A cutaway mountain terrain with snow, water and cliffs."
+  },
+  {
+    "id": "direction",
+    "image": "ridge",
+    "source": "R35",
+    "credit": "Riley Stahura \u00b7 Ridge overlook",
+    "alt": "A snow-covered ridge overlooks the valley below."
+  }
+]

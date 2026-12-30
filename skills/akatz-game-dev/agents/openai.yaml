@@ -1,0 +1,4 @@
+interface:
+  display_name: "Akatz Game Dev"
+  short_description: "Build and playtest games with focused craft guides"
+  default_prompt: "Use $akatz-game-dev to find the biggest issue in this playable scene, improve it and show how you tested it."

@@ -1,0 +1,255 @@
+{
+  "cover": {
+    "source": "Original Akatz Labs cover concept",
+    "source_sha256": "4d5206ebb012dfa9b4b89277a9c33f71efe83ed50cd88e7d243ad8c6022885a0",
+    "source_bytes": 2500422,
+    "source_size": [
+      2022,
+      778
+    ],
+    "display_size": [
+      2022,
+      778
+    ],
+    "color": "untagged input assumed sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "cover.webp",
+      "width": 1480,
+      "height": 569,
+      "bytes": 87636,
+      "sha256": "55191a7d853d3f499eac5dbb43d07998cec2bfbbc37bc802b6afadd4dc05d94e"
+    },
+    "method": "WebP method 6, quality 72"
+  },
+  "dusk": {
+    "source": "https://raw.githubusercontent.com/stahura/game-dev-skills/HEAD/screenshots/01-dusk-harbour-street.png",
+    "source_sha256": "37ba2a632d9c95b15c05b044cb0c8c60909e3ba86dca6f66dc850c75b62105f4",
+    "source_bytes": 3520444,
+    "source_size": [
+      1672,
+      941
+    ],
+    "display_size": [
+      1672,
+      941
+    ],
+    "color": "untagged input assumed sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "dusk.webp",
+      "width": 720,
+      "height": 405,
+      "bytes": 56370,
+      "sha256": "332bb6ddbb310a6dcfe70a2a2e9f79ff4aa31f3f29a2260fb31f978b0d9e6957"
+    },
+    "method": "WebP method 6, quality 76"
+  },
+  "gait": {
+    "source": "https://pbs.twimg.com/amplify_video_thumb/2137672552038182912/img/kL8aeBbcNsCDRPID.jpg?name=medium",
+    "source_sha256": "3a309f3a415c701b9dddac197216330d62df004bcac28f75af68aec5bf9cc273",
+    "source_bytes": 62296,
+    "source_size": [
+      1200,
+      675
+    ],
+    "display_size": [
+      1200,
+      675
+    ],
+    "color": "untagged input assumed sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "gait.webp",
+      "width": 720,
+      "height": 405,
+      "bytes": 11544,
+      "sha256": "56b44f9f133430d905f6c380074adf60a885859d34cda585705520939e4463fb"
+    },
+    "method": "WebP method 6, quality 76"
+  },
+  "little": {
+    "source": "https://raw.githubusercontent.com/KilledByAPixel/LittleJS/HEAD/examples/screenshot.jpg",
+    "source_sha256": "52021a412f0bb4dcb91cce1e5f526e76b6767e28086e783cb6e72536dbb0a2b1",
+    "source_bytes": 144114,
+    "source_size": [
+      960,
+      540
+    ],
+    "display_size": [
+      960,
+      540
+    ],
+    "color": "untagged input assumed sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "little.webp",
+      "width": 720,
+      "height": 405,
+      "bytes": 33752,
+      "sha256": "1b8cd7987c4a01ae091dc8d33a724801e753ef2d39d8ea420585883fe07dbf8e"
+    },
+    "method": "WebP method 6, quality 76"
+  },
+  "inn": {
+    "source": "https://raw.githubusercontent.com/stahura/game-dev-skills/HEAD/screenshots/03-inn-hearth-interior.png",
+    "source_sha256": "bb0c292cd68500619ceb6c365a24e1e8084e87d0bf7adfcb343d4631b66d55a1",
+    "source_bytes": 2448147,
+    "source_size": [
+      1672,
+      941
+    ],
+    "display_size": [
+      1672,
+      941
+    ],
+    "color": "untagged input assumed sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "inn.webp",
+      "width": 720,
+      "height": 405,
+      "bytes": 24292,
+      "sha256": "c211eda77bf9d7c2e65302f8f44428cb323287545fccb986329748261e9b8222"
+    },
+    "method": "WebP method 6, quality 76"
+  },
+  "castle": {
+    "source": "https://raw.githubusercontent.com/mxgmn/WaveFunctionCollapse/HEAD/images/castles-3d.png",
+    "source_sha256": "3c6d3e2273b21158f098066e5d2cb821946dffd39e784e65ed4aee993e08f8b0",
+    "source_bytes": 255358,
+    "source_size": [
+      880,
+      227
+    ],
+    "display_size": [
+      880,
+      227
+    ],
+    "color": "untagged input assumed sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "castle.webp",
+      "width": 720,
+      "height": 186,
+      "bytes": 18826,
+      "sha256": "d21dfe805bfbd6aeb91ce1a0a7473ae70b7d78d8335265d8e753eee38e116720"
+    },
+    "method": "WebP method 6, quality 76"
+  },
+  "fluid": {
+    "source": "https://raw.githubusercontent.com/PavelDoGreat/WebGL-Fluid-Simulation/HEAD/screenshot.jpg",
+    "source_sha256": "060201c2b7a6e9c4db01afe6d6735b141c17cdf05c2b1ab7f7d6cb962c739060",
+    "source_bytes": 310162,
+    "source_size": [
+      2048,
+      1024
+    ],
+    "display_size": [
+      2048,
+      1024
+    ],
+    "color": "ICC converted to sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "fluid.webp",
+      "width": 720,
+      "height": 360,
+      "bytes": 8266,
+      "sha256": "27a5dc0e2e9377e233aa348de0cf44da2666d3ace5903edd6335763c228cf2fb"
+    },
+    "method": "WebP method 6, quality 76"
+  },
+  "material": {
+    "source": "https://raw.githubusercontent.com/RodZill4/material-maker/HEAD/material_maker/doc/images/screenshot.png",
+    "source_sha256": "82914343db0a3af22f5b96f7b42e362f58f93f9c499b3fad48d182d9059e4f7c",
+    "source_bytes": 1246803,
+    "source_size": [
+      1920,
+      1105
+    ],
+    "display_size": [
+      1920,
+      1105
+    ],
+    "color": "untagged input assumed sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "material.webp",
+      "width": 720,
+      "height": 414,
+      "bytes": 33400,
+      "sha256": "16cbfdda07204c7eaf99806bf6cc24714f99b1fb61cf20861a7354b26ff12b41"
+    },
+    "method": "WebP method 6, quality 76"
+  },
+  "terrain": {
+    "source": "https://raw.githubusercontent.com/ZyFou/ProceduralTerrains/HEAD/docs/images/mini-terrain.png",
+    "source_sha256": "a0114a66e4bb308347117f1e131647b7dcca95df3b632b129662de6d341015a6",
+    "source_bytes": 1200202,
+    "source_size": [
+      1919,
+      839
+    ],
+    "display_size": [
+      1919,
+      839
+    ],
+    "color": "untagged input assumed sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "terrain.webp",
+      "width": 720,
+      "height": 315,
+      "bytes": 10166,
+      "sha256": "bbc49e728bec90ca013049b377e5d71d7648ae8fc6f422ab7036da5066699758"
+    },
+    "method": "WebP method 6, quality 76"
+  },
+  "ridge": {
+    "source": "https://raw.githubusercontent.com/stahura/game-dev-skills/HEAD/screenshots/05-ridge-overlook.png",
+    "source_sha256": "a6a3e2694c7afaf9c198ba57cc5a0d50308f48b32ebee55454f6e50d46e9eb92",
+    "source_bytes": 3554193,
+    "source_size": [
+      1672,
+      941
+    ],
+    "display_size": [
+      1672,
+      941
+    ],
+    "color": "untagged input assumed sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "ridge.webp",
+      "width": 720,
+      "height": 405,
+      "bytes": 63880,
+      "sha256": "3cb66608bad7d7f47deab1fc70ed82d128fcd8a3e97c5930432d2433819ce50d"
+    },
+    "method": "WebP method 6, quality 76"
+  },
+  "canopy": {
+    "source": "https://pbs.twimg.com/amplify_video_thumb/2137124140700303360/img/7A3KNPypmv9KazHk.jpg?name=medium",
+    "source_sha256": "bd2581f9d587580e3933399bda5ae718f91937677cbd83a0c4ecbdacd91f9fd2",
+    "source_bytes": 155818,
+    "source_size": [
+      1200,
+      675
+    ],
+    "display_size": [
+      1200,
+      675
+    ],
+    "color": "untagged input assumed sRGB",
+    "orientation": "EXIF applied to derivatives only",
+    "preview": {
+      "path": "canopy.webp",
+      "width": 720,
+      "height": 405,
+      "bytes": 34970,
+      "sha256": "d869176c0f08228fddf1256eb08268cd75d6035ae66fec3cf0a6360164f9c423"
+    },
+    "method": "WebP method 6, quality 76"
+  }
+}
